@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Load Balancer Dashboard</title>
+
+  <style>
+
+    body {
+      background: #111;
+      color: #00ff88;
+      font-family: monospace;
+      padding: 20px;
+    }
+
+    h1 {
+      color: white;
+    }
+
+    #logs {
+      border: 1px solid #333;
+      padding: 10px;
+      height: 500px;
+      overflow-y: auto;
+      background: black;
+    }
+
+    .log {
+      margin-bottom: 8px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Live Load Balancer Logs</h1>
+
+  <div id="logs"></div>
+
+  <script>
+
+    const logsDiv = document.getElementById("logs");
+
+    const socket = new WebSocket("ws://localhost:8080");
+
+    socket.onmessage = (event) => {
+
+      const log = document.createElement("div");
+
+      log.className = "log";
+
+      log.textContent = event.data;
+
+      logsDiv.prepend(log);
+    };
+
+  </script>
+
+</body>
+</html>
